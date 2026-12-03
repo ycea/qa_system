@@ -106,6 +106,7 @@ class DemoSeeder extends Seeder
             $closedAt = $statusName === 'Закрыт'
                 ? now()->subDays($recentClose ? 2 : 20)
                 : null;
+            $createdAt = $closedAt?->copy()->subDay() ?? now();
 
             /** @var Bug $bug */
             $bug = $project->bugs()->create([
@@ -117,6 +118,7 @@ class DemoSeeder extends Seeder
                 'title' => $title,
                 'description' => "Описание дефекта: {$title}.",
                 'steps_to_reproduce' => "1. Открыть раздел.\n2. Воспроизвести: {$title}.",
+                'created_at' => $createdAt,
                 'closed_at' => $closedAt,
             ]);
 
